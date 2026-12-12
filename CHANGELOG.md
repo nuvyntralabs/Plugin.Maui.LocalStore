@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Adds .NET 11. Multi-target libraries keep their existing frameworks and add net11. Single-target libraries are net11.
+
+
 ## 1.1.0
 
 - Automatic engine migration: `AutoMigrate`, `MigrateFrom`, `Map<T>`, and `LocalStore.MigrateAsync`

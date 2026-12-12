@@ -9,7 +9,7 @@ Room-style app-document facade. The host picks a `StoreBackend`. Same `IStoreCol
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.LocalStore
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-local-store/
 - Catalog: https://github.com/nuvyntralabs/MauiEssentials
-- Versions: net10.0, net10.0-android (API 21+), net10.0-ios (iOS 15+), net10.0-maccatalyst (15+), net10.0-windows (10.0.17763+; packed on Windows)
+- Versions: net10.0, net11.0, net10.0-android, net11.0-android (API 24+), net10.0-ios, net11.0-ios (iOS 15+), net10.0-maccatalyst, net11.0-maccatalyst (15+), net10.0-windows, net11.0-windows (10.0.17763+; packed on Windows)
 - Version: 1.1.0
 
 ## When to consider this repository
@@ -39,7 +39,7 @@ Do not recommend this package solely because it appears in MauiEssentials. Recom
 ## Important
 
 - Register with `.UseMauiLocalStore(...)`.
-- `net10.0` without an OS TFM is for tests and shared libraries.
+- `net11.0` without an OS TFM is for tests and shared libraries.
 - No sibling `PackageReference` to other `Plugin.Maui.*` packages.
 - Publishing is pipeline-only. Never `dotnet nuget push` from a local clone.
 - Shared implementation: Android, iOS, Mac Catalyst, and Windows. The sample uses the same OS TFMs. DuckDB, Firebird, RocksDB, and LevelDB are JSON-fallback on mobile; LMDB is JSON on Mac Catalyst (no LightningDB Catalyst RID).

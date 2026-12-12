@@ -14,10 +14,10 @@ on:
         type: string
         default: ubuntu-latest
       frameworks:
-        description: Comma-separated TFMs to build (prefix match, e.g. net10.0-windows)
+        description: Comma-separated TFMs to build (prefix match, e.g. net11.0-windows)
         required: false
         type: string
-        default: net10.0
+        default: net11.0
       pack:
         description: Pack packable src projects after a successful build
         required: false
@@ -78,7 +78,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Install MAUI workloads
         run: |

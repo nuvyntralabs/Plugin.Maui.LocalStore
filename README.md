@@ -129,7 +129,7 @@ Host registration is `UseMauiLocalStore`. Non-MAUI hosts can call `services.AddM
 | `DeleteSourceAfterMigrate` | `false` | Remove the source file after a successful copy |
 | `Map<T>(name)` | none | Registers a collection for migrate (required when `AutoMigrate` is true) |
 
-Library and sample share the OS TFMs: `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, plus `net10.0-windows10.0.19041.0` when built on Windows. The library also packs `net10.0` for tests and shared hosts.
+Library and sample share the OS TFMs: `net10.0-android`, `net11.0-android`, `net10.0-ios`, `net11.0-ios`, `net10.0-maccatalyst`, `net11.0-maccatalyst`, plus `net10.0-windows10.0.19041.0`, `net11.0-windows10.0.19041.0` when built on Windows. The library also packs `net11.0` for tests and shared hosts.
 
 The Create / Read / Update / Delete / Select samples in each engine section below are the **same methods**. Only `StoreBackend` and the file path change.
 
@@ -1186,7 +1186,7 @@ LocalStore.Open(new LocalStoreOptions
 
 ## Sample
 
-`samples/Plugin.Maui.LocalStore.Sample` uses the same OS TFMs as the library: `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, and `net10.0-windows10.0.19041.0` when the sample is built on Windows. `MauiProgram` does **not** call `UseMauiLocalStore` — the Backend picker calls `LocalStore.Open` so you can walk every engine. A host app that uses one engine should register it with `UseMauiLocalStore`.
+`samples/Plugin.Maui.LocalStore.Sample` uses the same OS TFMs as the library: `net10.0-android`, `net11.0-android`, `net10.0-ios`, `net11.0-ios`, `net10.0-maccatalyst`, `net11.0-maccatalyst`, `net10.0-windows10.0.19041.0`, and `net11.0-windows10.0.19041.0` when the sample is built on Windows. `MauiProgram` does **not** call `UseMauiLocalStore` — the Backend picker calls `LocalStore.Open` so you can walk every engine. A host app that uses one engine should register it with `UseMauiLocalStore`.
 
 Use insert / update / delete / find by Id, `FindAsync` presets (all, Age ≥ 21, London AND active, Age &lt; 30 OR NewYork, custom), Seed, Reset file, Contract tour, and **Test all engines**. The **1.1** buttons run `Migrate SQLite → Nuvexa`, raw `QueryAsync` (SQL or NQL), and the generated `IPersonDao`. **Test migrate + DAO** asserts those two flows. DuckDB, Firebird, and RocksDB pass on device via the JSON fallback (CRUD only; `QueryLanguage` is `None`). SQLCipher uses `app-cipher.db` so it does not share the SQLite `app.db`.
 
